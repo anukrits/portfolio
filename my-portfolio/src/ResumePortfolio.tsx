@@ -82,15 +82,15 @@ export default function Component() {
                   }}
                   width="150"
                 />
-                <h2 className="text-xl font-semibold text-center mb-2">John Doe</h2>
-                <p className="text-center text-purple-300 mb-4">Full Stack Developer</p>
+                <h2 className="text-xl font-semibold text-center mb-2">Anukrit Sharma</h2>
+                <p className="text-center text-purple-300 mb-4">Freshman at Northeastern University</p>
                 <div className="flex items-center justify-center mb-2">
                   <MapPinIcon className="w-4 h-4 mr-2" />
-                  <span>New York, NY</span>
+                  <span>Aldie, VA</span>
                 </div>
                 <div className="flex items-center justify-center">
                   <PhoneIcon className="w-4 h-4 mr-2" />
-                  <span>+1 (555) 123-4567</span>
+                  <span>+1 (540) 326-1686</span>
                 </div>
               </div>
             </div>
