@@ -53,7 +53,7 @@ export default function Component() {
       <div className="relative z-10">
         <header className="container mx-auto px-4 py-8">
           <nav className="flex justify-between items-center">
-            <h1 className="text-2xl font-bold">John Doe</h1>
+            <h1 className="text-2xl font-bold">Anukrit Sharma</h1>
             <div className="flex space-x-4">
               <a href="#" className="hover:text-purple-300 transition-colors">
                 <GithubIcon className="w-6 h-6" />
@@ -198,7 +198,7 @@ export default function Component() {
           </div>
         </main>
         <footer className="container mx-auto px-4 py-8 text-center">
-          <p>&copy; 2023 John Doe. All rights reserved.</p>
+          <p>&copy; 2024 Anukrit Sharma. All rights reserved.</p>
         </footer>
       </div>
     </div>
