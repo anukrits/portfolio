@@ -157,17 +157,24 @@ export default function Component() {
                       <div>
                         <h3 className="text-xl font-semibold mb-4">Experience</h3>
                         <div className="mb-4">
-                          <h4 className="font-semibold">Senior Developer at TechCorp</h4>
-                          <p className="text-sm text-purple-300">2020 - Present</p>
+                          <h4 className="font-semibold">Artifical Intelligence Intern at MicroHealth</h4>
+                          <p className="text-sm text-purple-300">2024 - Present</p>
                           <p className="mt-2">
                             Led a team of developers in building a large-scale e-commerce platform using React and Node.js.
                           </p>
                         </div>
                         <div>
-                          <h4 className="font-semibold">Full Stack Developer at WebSolutions</h4>
-                          <p className="text-sm text-purple-300">2017 - 2020</p>
+                          <h4 className="font-semibold">Taekwondo Instructor and Developer at Highkicks Taekwondo</h4>
+                          <p className="text-sm text-purple-300">2022-Present</p>
                           <p className="mt-2">
-                            Developed and maintained multiple client websites and web applications using Vue.js and Python.
+                          Teach Taekwondo to over 200 students from ages 5-14, ensuring that day-to-day operations run smoothly. Currently developing a new database system to transition from paper-based to online paperwork filing. Part of the competitive Poomsae Team for Highkicks as a Second Degree Black Belt.
+                          </p>
+                        </div>
+                        <div className="mb-4">
+                          <h4 className="font-semibold">Online Grocery Pickup at Walmart</h4>
+                          <p className="text-sm text-purple-300">2021 - 2022</p>
+                          <p className="mt-2">
+                          Worked with a staff team to move products from the shop floor into vehicles quickly and ensured that issues were quickly resolved and any problems on the floor related to the system were fixed.
                           </p>
                         </div>
                       </div>
