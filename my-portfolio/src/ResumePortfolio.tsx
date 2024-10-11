@@ -163,7 +163,7 @@ export default function Component() {
                             Led a team of developers in building a large-scale e-commerce platform using React and Node.js.
                           </p>
                         </div>
-                        <div>
+                        <div className ="mb-4">
                           <h4 className="font-semibold">Taekwondo Instructor and Developer at Highkicks Taekwondo</h4>
                           <p className="text-sm text-purple-300">2022-Present</p>
                           <p className="mt-2">
