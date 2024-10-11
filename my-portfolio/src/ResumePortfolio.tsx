@@ -44,7 +44,7 @@ export default function Component() {
               type="translate"
               from="0 0"
               to="-500 0"
-              dur="15s"
+              dur="10"
               repeatCount="indefinite"
             />
           </path>
