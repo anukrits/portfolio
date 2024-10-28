@@ -75,7 +75,7 @@ export default function Component() {
                   alt="Profile picture"
                   className="rounded-full mx-auto mb-4"
                   height="150"
-                  src="portfoliopic.png?height=150&width=150"
+                  src="/portfoliopic.png?height=150&width=150"
                   style={{
                     aspectRatio: "150/150",
                     objectFit: "cover",
@@ -90,7 +90,7 @@ export default function Component() {
                 </div>
                 <div className="flex items-center justify-center">
                   <PhoneIcon className="w-4 h-4 mr-2" />
-                  <span>+1 (540) 326-1686</span>
+                  <span>+1 (540) 326-1686 or +44 7751464499</span>
                 </div>
               </div>
             </div>
