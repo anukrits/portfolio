@@ -55,13 +55,13 @@ export default function Component() {
           <nav className="flex justify-between items-center">
             <h1 className="text-2xl font-bold">Anukrit Sharma</h1>
             <div className="flex space-x-4">
-              <a href="#" className="hover:text-purple-300 transition-colors">
+              <a href="https://github.com/anukrits?tab=repositories" className="hover:text-purple-300 transition-colors">
                 <GithubIcon className="w-6 h-6" />
               </a>
-              <a href="#" className="hover:text-purple-300 transition-colors">
+              <a href="https://www.linkedin.com/in/anukritsharma/" className="hover:text-purple-300 transition-colors">
                 <LinkedinIcon className="w-6 h-6" />
               </a>
-              <a href="#" className="hover:text-purple-300 transition-colors">
+              <a href="mailto:anukritsharma1@gmail.com" className="hover:text-purple-300 transition-colors">
                 <MailIcon className="w-6 h-6" />
               </a>
             </div>
@@ -75,7 +75,7 @@ export default function Component() {
                   alt="Profile picture"
                   className="rounded-full mx-auto mb-4"
                   height="150"
-                  src="/placeholder.svg?height=150&width=150"
+                  src="portfoliopic.png?height=150&width=150"
                   style={{
                     aspectRatio: "150/150",
                     objectFit: "cover",
