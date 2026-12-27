@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="anukrit sharma">
+  <h1
+    class="mt-8 text-center text-2xl font-normal leading-tight tracking-tighter sm:text-3xl"
+    style="font-family: 'Courier Prime', monospace;"
+  >
+    <span class="sr-only">Hello, my name’s Anukrit.</span>
+    <span aria-hidden="true" class="inline-block scale-x-95">
+      <span id="typed"></span>
+    </span>
+  </h1>
+
+  <div class="mx-auto mt-5 w-full max-w-lg space-y-4 text-center text-base leading-relaxed text-slate-700 dark:text-stone-300">
+    <p>
+      i study computer engineering and computer science at
+      <strong>northeastern (’28)</strong>. i like building software that makes
+      complicated things easier.
+    </p>
+
+    <p>
+      i worked on full-stack software at <strong>microhealth</strong> supporting
+      the cdc. as a taekwondo competitor and instructor, i also build tools for
+      collegiate tournaments, including live brackets and athlete registration.
+    </p>
+
+    <p>
+      i’m looking for a <strong>fall 2027 software engineering co-op</strong>
+      in backend or full-stack development.
+    </p>
+  </div>
+  <p class="mx-auto mt-8 max-w-lg text-center text-sm text-slate-600 dark:text-stone-400">
+  previously: software engineering co-op at
+  <strong class="text-slate-800 dark:text-stone-200">microhealth</strong>
+  · may–dec 2026
+</p>
+</BaseLayout>
+
+<script>
+  import Typed from "typed.js";
+
+  new Typed("#typed", {
+    strings: ["hello, my name's anukrit."],
+    typeSpeed: 50,
+    loop: false,
+    showCursor: true,
+    cursorChar: "|",
+  });
+</script>

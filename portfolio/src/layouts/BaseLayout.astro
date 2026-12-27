@@ -1,0 +1,152 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap"
+    />
+    <title>{title}</title>
+
+    <script is:inline>
+      const savedTheme = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      document.documentElement.classList.toggle(
+        "dark",
+        savedTheme === "dark" || (savedTheme === null && prefersDark)
+      );
+    </script>
+  </head>
+
+  <body
+    class="min-h-screen bg-white text-slate-950 dark:bg-[#121210] dark:text-stone-100"
+    style="font-family: 'Manrope', sans-serif;"
+  >
+    <div class="mx-auto max-w-4xl px-5 pt-6">
+      <header class="mx-auto max-w-lg border-b border-slate-300 pb-4 text-center dark:border-stone-700">
+        <a href="/" class="text-3xl font-bold">anukrit sharma</a>
+
+        <nav
+          aria-label="Main navigation"
+          class="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
+        >
+          <a href="/">about me</a>
+          <a href="/work">work</a>
+          <a href="/projects">projects</a>
+          <a href="/photos">photos</a>
+          <a href="/resume">resume</a>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Dark mode"
+            aria-pressed="false"
+            class="inline-flex size-8 cursor-pointer items-center justify-center rounded text-slate-600 hover:text-slate-950 dark:text-stone-300 dark:hover:text-white"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="size-[18px] dark:hidden"
+            >
+              <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+            </svg>
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="hidden size-[18px] dark:block"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+        </nav>
+      </header>
+
+      <main class="page-enter">
+        <slot />
+      </main>
+
+      <footer
+        class="mx-auto mt-6 max-w-lg border-t border-slate-300 pt-5 pb-8 dark:border-stone-700"
+      >
+        <nav
+          aria-label="Social and contact links"
+          class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-stone-400"
+        >
+          <a class="hover:underline" href="https://github.com/anukrits">github</a>
+          <a class="hover:underline" href="https://www.linkedin.com/in/anukritsharma/">linkedin</a>
+          <a class="hover:underline" href="mailto:anukritsharma1@gmail.com">email</a>
+        </nav>
+      </footer>
+    </div>
+
+    <script>
+      const button = document.getElementById("theme-toggle");
+      const root = document.documentElement;
+
+      if (button) {
+        button.setAttribute("aria-pressed", String(root.classList.contains("dark")));
+
+        button.addEventListener("click", () => {
+          const isDark = root.classList.toggle("dark");
+          localStorage.setItem("theme", isDark ? "dark" : "light");
+          button.setAttribute("aria-pressed", String(isDark));
+        });
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .page-enter {
+      animation: page-enter 550ms ease-out both;
+    }
+  }
+
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
