@@ -1,9 +1,75 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const resumeUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/resume.pdf`;
 ---
 
 <BaseLayout title="resume | anukrit sharma">
-  <section class="mx-auto max-w-lg pt-8">
-    <!-- Add your resume here. -->
+  <section class="mx-auto max-w-lg pt-8 text-left">
+    <div class="flex flex-wrap items-baseline justify-between gap-3">
+      <h1 class="text-3xl font-bold">resume</h1>
+      <a
+        href={resumeUrl}
+        download="Anukrit_Sharma_Resume.pdf"
+        class="text-sm underline underline-offset-4"
+      >
+        download pdf
+      </a>
+    </div>
+
+    <p id="resume-status" class="mt-4 text-sm" role="status"></p>
+
+    <div
+      id="resume-preview"
+      data-pdf-url={resumeUrl}
+      class="mt-5 space-y-4"
+    ></div>
+
+    <a href={resumeUrl} class="mt-4 inline-block text-sm underline underline-offset-4">
+      open original pdf
+    </a>
   </section>
 </BaseLayout>
+
+<script>
+  import { getDocument, GlobalWorkerOptions } from "pdfjs-dist";
+  import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+
+  GlobalWorkerOptions.workerSrc = workerUrl;
+
+  async function renderResume() {
+    const preview = document.querySelector<HTMLElement>("#resume-preview");
+    const status = document.querySelector<HTMLElement>("#resume-status");
+    const url = preview?.dataset.pdfUrl;
+
+    if (!preview || !status || !url) return;
+
+    status.textContent = "loading resume";
+
+    try {
+      const pdf = await getDocument({ url }).promise;
+
+      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+        const page = await pdf.getPage(pageNumber);
+        const viewport = page.getViewport({ scale: 2 });
+        const canvas = document.createElement("canvas");
+
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+        canvas.className = "block h-auto w-full rounded-sm bg-white";
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", `Résumé preview, page ${pageNumber}`);
+
+        await page.render({ canvas, viewport }).promise;
+        preview.append(canvas);
+      }
+
+      status.hidden = true;
+    } catch (error) {
+      console.error("Could not render resume:", error);
+      status.textContent = "preview unavailable. open or download the pdf instead.";
+    }
+  }
+
+  void renderResume();
+</script>
